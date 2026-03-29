@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prediction</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Inter, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    background: radial-gradient(circle at 25% 30%, #5b3cc4, #0b0f2f 60%);
+}
+
+/* ===== HEADER + FOOTER (ADDED) ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-card{
+    width: 140%;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    text-align: center;
+}
+.footer-card {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    text-align: center;
+}
+
+.header-card h1 {
+    font-size: 18px;
+    margin: 0;
+    line-height: 1.4;
+    overflow: visible; 
+}
+
+.footer-card {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.dataset-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    background: linear-gradient(135deg, #7c6cff, #ff3d77);
+}
+
+/* ========= BACKGROUND ========= */
+.blob-wrapper {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.blob2-wrapper {
+    animation: float2 10s ease-in-out infinite;
+}
+.blob3-wrapper {
+    animation: float3 7s ease-in-out infinite;
+}
+
+.blob1-wrapper { top: 5%; left: 5%; }
+.blob2-wrapper { bottom: 5%; left: 30%; }
+.blob3-wrapper { top: 10%; right: 15%; }
+
+/* Center elements */
+.blob-wrapper .ring,
+.blob-wrapper .blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.blob {
+    border-radius: 50%;
+    filter: blur(25px);
+}
+
+/* diagonal gradients */
+.blob1 {
+    width: 260px;
+    height: 260px;
+    background: linear-gradient(135deg, #984da5, #ff3d77);
+}
+
+.blob2 {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, #ff3d77, #f0a53c);
+}
+.blob3 {
+    width: 360px;
+    height: 360px;
+    background: linear-gradient(135deg, #f0a53c, #984da5);
+}
+
+/* rings */
+.ring {
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.ring1 { width: 260px; height: 260px; }
+.ring2 { width: 320px; height: 320px; }
+.ring3 { width: 380px; height: 380px; }
+
+/* floating animations */
+@keyframes float {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(80px, -30px); }
+    100% { transform: translate(0,0); }
+}
+
+@keyframes float2 {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(-60px, 55px); }
+    100% { transform: translate(0,0); }
+}
+@keyframes float3 {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(-75px, 20px); }
+    100% { transform: translate(0,0); }
+}
+
+/* ========= CARD ========= */
+.card {
+    width: 500px;
+    padding: 30px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 0 30px rgba(255,255,255,0.08);
+    z-index: 10;
+}
+
+h2 { text-align: center; margin-bottom: 20px; }
+
+/* ========= GRID ========= */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.full { grid-column: span 2; }
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* ========= INPUT ========= */
+input, select {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+    backdrop-filter: blur(10px);
+}
+
+/* dropdown */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+select option {
+    background: #1e1b4b;
+    color: white;
+}
+
+/* ========= ROW ========= */
+.row3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.switch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========= BUTTON ========= */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #7c6cff, #ff3d77);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ========= RESULT ========= */
+.result {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.green { color: #4ade80; }
+.red { color: #f87171; }
+
+/* ========= GAUGE ========= */
+.gauge {
+    width: 180px;
+    height: 100px;
+    margin: 20px auto;
+    position: relative;
+}
+
+.gauge svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gauge-text {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.gauge-sub {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="blob-wrapper blob1-wrapper">
+    <div class="ring ring3"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring1"></div>
+    <div class="blob blob1"></div>
+</div>
+
+<div class="blob-wrapper blob2-wrapper">
+    <div class="ring ring3"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring1"></div>
+    <div class="blob blob2"></div>
+</div>
+
+<div class="blob-wrapper blob3-wrapper">
+    <div class="ring ring3"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring1"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<!-- NEW CONTAINER -->
+<div class="container">
+
+
+<!-- ORIGINAL CARD -->
+<div class="card">
+
+<h2>Diabetes Classification Using 
+        Mixture of Experts with Gated Routing</h2>
+
+<div class="input-group full">
+<label>Preset</label>
+<select onchange="applyPreset(this.value)">
+<option value="">Select preset</option>
+<option value="D1">D1</option>
+<option value="D2">D2</option>
+<option value="D3">D3</option>
+<option value="N1">N1</option>
+<option value="N2">N2</option>
+<option value="N3">N3</option>
+</select>
+</div>
+
+<div class="grid">
+<div class="input-group"><label>Age</label><input id="Age"></div>
+<div class="input-group"><label>Glucose</label><input id="BGL"></div>
+<div class="input-group"><label>Diastolic</label><input id="DBP"></div>
+<div class="input-group"><label>Systolic</label><input id="SBP"></div>
+<div class="input-group"><label>Heart Rate</label><input id="HR"></div>
+<div class="input-group"><label>Temperature</label><input id="Temp"></div>
+</div>
+
+<div class="row3">
+<div class="input-group"><label>SPO2</label><input id="SPO2"></div>
+<div class="switch"><label>Sweating</label><input type="checkbox" id="Sweating"></div>
+<div class="switch"><label>Shivering</label><input type="checkbox" id="Shivering"></div>
+</div>
+
+<button onclick="predict()">Predict</button>
+
+<div id="result" class="result">-</div>
+<div id="confidenceGauge" class="gauge"></div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer-card">
+Dataset sourced from IEEE DataPort for predictive modeling research.<br>
+<a class="dataset-link" href="https://ieee-dataport.org/open-access/dataset-people-their-blood-glucose-level-their-superficial-body-feature-readings" target="_blank">
+View Dataset
+</a>
+</div>
+
+</div>
+
+<script>
+/* JS unchanged */
+const presets = {
+D1:{Age:55,BGL:64,DBP:76,SBP:100,HR:105,Temp:96.03,SPO2:96,Sweating:0,Shivering:0},
+D2:{Age:46,BGL:64,DBP:75,SBP:127,HR:99,Temp:97.75,SPO2:98,Sweating:0,Shivering:0},
+D3:{Age:14,BGL:64,DBP:76,SBP:115,HR:104,Temp:96.52,SPO2:96,Sweating:0,Shivering:0},
+N1:{Age:66,BGL:100,DBP:96,SBP:144,HR:92,Temp:97.80,SPO2:98,Sweating:0,Shivering:0},
+N2:{Age:9,BGL:80,DBP:78,SBP:118,HR:96,Temp:98.00,SPO2:97,Sweating:0,Shivering:0},
+N3:{Age:25,BGL:82,DBP:76,SBP:113,HR:84,Temp:97.53,SPO2:95,Sweating:1,Shivering:0}
+};
+
+function applyPreset(k){
+    if(!k) return;
+    let p=presets[k];
+    Age.value=p.Age; BGL.value=p.BGL; DBP.value=p.DBP;
+    SBP.value=p.SBP; HR.value=p.HR; Temp.value=p.Temp;
+    SPO2.value=p.SPO2; Sweating.checked=p.Sweating;
+    Shivering.checked=p.Shivering;
+}
+
+async function predict(){
+    const data={
+        Age:+Age.value,
+        Blood_Glucose_Level_BGL:+BGL.value,
+        Diastolic_Blood_Pressure:+DBP.value,
+        Systolic_Blood_Pressure:+SBP.value,
+        Heart_Rate:+HR.value,
+        Body_Temperature:+Temp.value,
+        SPO2:+SPO2.value,
+        Sweating_Y_N:Sweating.checked?1:0,
+        Shivering_Y_N:Shivering.checked?1:0
+    };
+
+    const res=await fetch("http://127.0.0.1:8000/predict",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(data)
+    });
+
+    const out=await res.json();
+
+    let label = out.prediction === "YES" ? "Diabetic" : "Not Diabetic";
+    let conf = Math.max(0, Math.min(100, out.confidence));
+
+    result.innerText = label;
+    result.className = "result " + (label === "Diabetic" ? "green" : "red");
+
+    let color = label === "Diabetic" ? "#4ade80" : "#f87171";
+
+    let radius = 70;
+    let circumference = Math.PI * radius;
+    let offset = circumference - (conf / 100) * circumference;
+
+    confidenceGauge.innerHTML = `
+    <svg viewBox="0 0 160 100">
+        <path d="M10 90 A70 70 0 0 1 150 90"
+            stroke="rgba(255,255,255,0.15)"
+            stroke-width="12"
+            fill="none"/>
+
+        <path d="M10 90 A70 70 0 0 1 150 90"
+            stroke="${color}"
+            stroke-width="12"
+            fill="none"
+            stroke-dasharray="${circumference}"
+            stroke-dashoffset="${offset}"
+            stroke-linecap="round"/>
+    </svg>
+
+    <div class="gauge-text" style="color:${color}">
+        ${conf.toFixed(0)}%
+    </div>
+    <div class="gauge-sub">Confidence</div>
+    `;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
