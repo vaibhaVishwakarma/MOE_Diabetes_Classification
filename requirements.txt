@@ -5,3 +5,7 @@ numpy
 pandas
 torch
 joblib
+scikit-learn
+xgboost
+openpyxl
+imbalanced-learn
