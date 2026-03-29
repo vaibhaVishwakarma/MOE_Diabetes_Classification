@@ -384,8 +384,9 @@ async function predict(){
         Sweating_Y_N:Sweating.checked?1:0,
         Shivering_Y_N:Shivering.checked?1:0
     };
+    const ENDPOINT = "https://moe-diabetes-classification.onrender.com"
 
-    const res=await fetch("http://127.0.0.1:8000/predict",{
+    const res=await fetch(`${ENDPOINT}/predict`,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(data)
